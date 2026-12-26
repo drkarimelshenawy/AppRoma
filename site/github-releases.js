@@ -3,7 +3,6 @@
 (function(root){
  const repo="drkarimelshenawy/CashTracker";
  const api="https://api.github.com/repos/"+repo+"/releases?per_page=30";
- const latest="https://github.com/"+repo+"/releases/latest";
  function parse(release){
   if(!release||release.draft||release.prerelease||typeof release.tag_name!=="string")return null;
   const match=/^v(\d+\.\d+\.\d+)$/.exec(release.tag_name);
@@ -31,6 +30,6 @@
    return records;
   } finally {clearTimeout(timer);}
  }
- root.AppRomaGitHubReleases={parse,normalize,refresh,latest};
+ root.AppRomaGitHubReleases={parse,normalize,refresh};
  if(typeof module!=="undefined")module.exports=root.AppRomaGitHubReleases;
 })(typeof window!=="undefined"?window:globalThis);

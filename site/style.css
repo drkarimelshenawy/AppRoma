@@ -126,3 +126,6 @@ html[lang=ar] .hero h1{
   html[lang=ar] .hero h1{font-size:clamp(1.18rem,4.7vw,1.65rem);line-height:1.48}
   html[lang=ar] .hero p{font-size:.81rem;line-height:1.65}
 }
+
+/* Store navigation stays within the catalog; releases use a single full-width link. */
+.secondary-actions{grid-template-columns:minmax(0,1fr)}
