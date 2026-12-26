@@ -1,0 +1,6 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const {normalize,refresh,latest}=require('../site/github-releases.js');
+const sample=(v,date='2026-12-26T01:00:00Z')=>({tag_name:'v'+v,published_at:date,draft:false,prerelease:false,assets:[{name:'CashTracker-'+v+'.apk',state:'uploaded',size:13402595,browser_download_url:'https://github.com/drkarimelshenawy/CashTracker/releases/download/v'+v+'/CashTracker-'+v+'.apk'}]});
+test('stable APK and chronological selection',()=>{const releases=normalize([sample('1.0.8'),sample('1.0.9','2026-12-26T05:00:00Z'),sample('1.0.7','2026-12-25T01:00:00Z')]);assert.deepEqual(releases.map(r=>r.version),['1.0.9','1.0.8','1.0.7']);assert.equal(releases[0].size,'13.4 MB');});
+test('ignore pre-release, draft, wrong asset, foreign URL and source-only releases',()=>{const wrong=sample('9.9.9');wrong.assets[0].browser_download_url='https://example.com/file.apk';assert.deepEqual(normalize([{...sample('1.0.9'),prerelease:true},{...sample('1.0.9'),draft:true},{...sample('1.0.9'),assets:[]},wrong,sample('1.0.8')]).map(r=>r.version),['1.0.8']);});
+test('API success and error',async()=>{assert.equal((await refresh(async()=>({ok:true,json:async()=>[sample('1.0.8')]})))[0].version,'1.0.8');await assert.rejects(refresh(async()=>({ok:false,status:403})));assert.match(latest,/releases\/latest$/);});
