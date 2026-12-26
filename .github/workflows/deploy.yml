@@ -42,12 +42,13 @@ jobs:
             relative="${file#site/}"
             ok=false
             for attempt in 1 2 3 4 5; do
-              if curl -fsS --max-time 20 "https://approma.pages.dev/$relative?revision=${GITHUB_SHA}&attempt=$attempt" -o "$RUNNER_TEMP/approma-verify" && cmp -s "$file" "$RUNNER_TEMP/approma-verify"; then
+              if curl -fsSL --max-time 20 "https://approma.pages.dev/$relative?revision=${GITHUB_SHA}&attempt=$attempt" -o "$RUNNER_TEMP/approma-verify" && cmp -s "$file" "$RUNNER_TEMP/approma-verify"; then
                 ok=true; break
               fi
               sleep 2
             done
-            test "$ok" = true
+            if [ "$ok" != true ]; then echo "::error::Published asset mismatch: $relative"; exit 1; fi
+            echo "Verified $relative"
           done
       - name: Credentials are not configured
         if: env.CLOUDFLARE_API_TOKEN == '' || env.CLOUDFLARE_ACCOUNT_ID == ''
