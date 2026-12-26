@@ -129,3 +129,43 @@ html[lang=ar] .hero h1{
 
 /* Store navigation stays within the catalog; releases use a single full-width link. */
 .secondary-actions{grid-template-columns:minmax(0,1fr)}
+
+/* App detail gallery: its own horizontally scrolling rail, never the whole page.
+   Full-size previews are fetched on demand; thumbnails are optimized WebP. */
+.preview-section{margin:22px 0 20px;min-width:0}
+.preview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.preview-head>div:first-child{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap}
+.preview-head h2{font-size:clamp(1.18rem,2vw,1.5rem);line-height:1.4}
+.preview-count{font-size:.8rem;color:var(--muted)}
+.preview-hint{color:var(--muted);font-size:.83rem;line-height:1.6;margin-bottom:12px}
+.gallery-tools,.gallery-modal-controls{display:flex;align-items:center;gap:7px;flex:none}
+.gallery-arrow,.gallery-close{width:38px;height:38px;flex:none;border:1px solid var(--line);background:var(--panel);border-radius:11px;display:grid;place-items:center;font:500 25px/1 system-ui,sans-serif;color:var(--text);padding:0}
+.gallery-arrow:hover,.gallery-close:hover{border-color:var(--accent);background:var(--hover)}
+.gallery.preview-rail{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.gallery-card{display:flex;flex:0 0 clamp(145px,19vw,205px);flex-direction:column;gap:8px;padding:0;border:0;color:var(--text);background:transparent;text-align:start;scroll-snap-align:start;min-width:0;border-radius:13px;transition:transform .18s}
+.gallery.preview-rail .gallery-thumb{width:100%;height:auto;aspect-ratio:941 / 1672;object-fit:contain;display:block;border:1px solid var(--line);border-radius:13px;background:var(--raised)}
+.gallery-card:hover .gallery-thumb{border-color:var(--accent)}
+.gallery-caption{display:block;padding:0 3px 2px;font-size:.85rem;color:var(--muted);font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+body.preview-open{overflow:hidden}
+.gallery-modal{width:min(92vw,620px);max-width:92vw;max-height:94dvh;padding:12px 14px;border:1px solid var(--line);border-radius:17px;background:var(--panel);color:var(--text);box-shadow:0 16px 80px #0006;overflow:auto}
+.gallery-modal[open]{display:flex;flex-direction:column;gap:8px}
+.gallery-modal::backdrop{background:#03080edb;backdrop-filter:blur(4px)}
+.gallery-modal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0}
+.gallery-modal-caption{font-size:1rem;line-height:1.4;overflow-wrap:anywhere}
+.gallery-modal-stage{display:grid;place-items:center;min-height:0;background:transparent}
+.gallery-full-image{display:block;width:auto;max-width:100%;height:auto;max-height:calc(94dvh - 126px);object-fit:contain;border-radius:9px}
+.gallery-modal-controls{justify-content:space-between;padding-top:2px}
+.gallery-modal-count{font-size:.87rem;color:var(--muted);direction:ltr}
+@media(max-width:600px){
+ .preview-section{margin:17px 0 14px}
+ .preview-head h2{font-size:1.22rem}
+ .preview-head{gap:6px}
+ .preview-count{font-size:.72rem}
+ .preview-hint{font-size:.78rem;margin-bottom:8px}
+ .gallery.preview-rail{gap:9px;padding-bottom:8px}
+ .gallery-card{flex-basis:clamp(136px,44vw,186px);gap:6px}
+ .gallery.preview-rail .gallery-thumb{border-radius:11px}
+ .gallery-caption{font-size:.76rem}
+ .gallery-arrow,.gallery-close{width:34px;height:34px;border-radius:9px}
+ .gallery-modal{width:calc(100vw - 20px);max-width:calc(100vw - 20px);padding:11px;max-height:94dvh}
+}
