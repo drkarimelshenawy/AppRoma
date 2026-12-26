@@ -98,3 +98,31 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,sel
   .grid .app-cover .app-visual,.grid.single-app .app-cover .app-visual{width:69px;height:69px}
   .brand{font-size:21px;gap:6px}
 }
+
+/* Locally hosted Arabic typography, independent of Android display fonts. */
+@font-face{
+  font-family:"AppRoma Arabic";src:url("assets/fonts/NotoSansArabic-Regular.woff2") format("woff2");
+  font-weight:400 600;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face{
+  font-family:"AppRoma Arabic";src:url("assets/fonts/NotoSansArabic-Bold.woff2") format("woff2");
+  font-weight:650 900;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
+}
+@font-face{
+  font-family:"AppRoma Kufi";src:url("assets/fonts/NotoKufiArabic-Bold.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+  unicode-range:U+0600-06FF,U+0750-077F,U+0870-089F,U+08A0-08FF,U+FB50-FDFF,U+FE70-FEFF;
+}
+html[lang=ar] body{font-family:"AppRoma Arabic",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif}
+html[lang=ar] .hero h1{
+  font-family:"AppRoma Kufi","AppRoma Arabic",system-ui,Tahoma,sans-serif;
+  font-weight:700;letter-spacing:0;line-height:1.43;font-size:clamp(1.9rem,3.65vw,3.2rem)
+}
+.hero-accent{color:#7de2f3}
+.hero-second{color:#fff}
+@media(max-width:600px){
+  html[lang=ar] .hero h1{font-size:clamp(1.18rem,4.7vw,1.65rem);line-height:1.48}
+  html[lang=ar] .hero p{font-size:.81rem;line-height:1.65}
+}

@@ -59,7 +59,7 @@ function appCard(a){
 function cards(list){const grid=h("div","grid"+(list.length===1?" single-app":""));for(const a of list)grid.append(appCard(a));return grid}
 function latestPanel(){const panel=h("div","latest-panel");const content=append(h("div"),h("h3","",t("latestEmpty")),h("p","",t("latestHint")));panel.append(content,link(t("getVersions"),"#updates","outline"));return panel}
 function home(){
- const root=document.createDocumentFragment(); const hero=h("section","hero"),copy=h("div","hero-copy"),title=h("h1");const lines=t("hero").split("\n");title.append(document.createTextNode(lines[0]),document.createElement("br"),document.createTextNode(lines[1]));copy.append(title,h("p","",t("intro")),link(t("browse"),"#apps","primary"));
+ const root=document.createDocumentFragment(); const hero=h("section","hero"),copy=h("div","hero-copy"),title=h("h1");const lines=t("hero").split("\n");title.append(h("span","hero-accent",lines[0]),document.createElement("br"),h("span","hero-second",lines[1]));copy.append(title,h("p","",t("intro")),link(t("browse"),"#apps","primary"));
  const art=h("div","hero-art"),crop=h("div","mark-crop"),image=h("img");image.src="assets/approma.webp";image.alt="AppRoma";image.width=420;image.height=420;crop.append(image);art.append(crop);hero.append(copy,art);root.append(hero,sectionTitle(t("apps"),"#apps"),chips(),cards(apps.filter(a=>category==="all"||a.category===category)),sectionTitle(t("latest"),"#updates"));
  const records=allReleases();if(records.length)root.append(releaseList(records.slice(0,3),false));else root.append(latestPanel());return root;
 }
