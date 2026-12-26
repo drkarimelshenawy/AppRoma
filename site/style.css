@@ -29,3 +29,72 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}button,sel
 @media(max-width:600px){.grid.single-app{grid-template-columns:minmax(0,1fr)}.grid.single-app .app-card{flex-direction:column}.grid.single-app .app-cover{width:100%;height:120px;min-height:120px}.grid.single-app .app-cover .app-visual{width:75px;height:75px}.grid.single-app .app-body{padding:16px}.card-actions .green-download,.detail-actions .green-download{font-size:1rem;min-height:48px}.secondary-actions a{min-height:42px;font-size:.875rem}}
 .detail-summary{flex-wrap:wrap}
 .detail-summary .detail-actions{width:100%;flex-basis:100%}
+/* Mobile-only storefront density: retain the established desktop composition. */
+@media(max-width:600px){
+  .top-inner{padding:8px 14px;gap:7px}
+  .brand{font-size:23px;gap:8px}
+  .brand-mark{width:36px;height:36px}
+  .controls{gap:6px}
+  .icon-button{min-width:42px;min-height:42px;padding:5px 9px}
+  .search{padding-block:3px;gap:8px}
+  .search input{padding-block:4px}
+  .search button{min-height:34px;padding:4px 11px}
+  main{padding:14px 14px 24px}
+  .hero{min-height:0;grid-template-columns:minmax(0,1fr) minmax(76px,.43fr);border-radius:16px}
+  .hero-copy,html[dir=rtl] .hero-copy{padding:17px 0 17px 14px;padding-inline:14px 0}
+  .hero h1{font-size:clamp(1.35rem,5.35vw,1.9rem);line-height:1.27}
+  .hero p{font-size:.82rem;line-height:1.5;margin-top:7px}
+  .hero .primary{margin-top:10px;min-height:36px;padding:5px 11px;font-size:.8rem}
+  .hero-art .mark-crop{width:clamp(72px,24vw,117px);transform:rotate(-6deg);border-radius:18px}
+  .section-head{margin:19px 0 10px}
+  .section-head h2{font-size:1.28rem}
+  .category-chips{margin-bottom:12px;gap:7px}
+  .chip{min-height:34px}
+  .grid .app-card,.grid.single-app .app-card{
+    display:grid;grid-template-columns:84px minmax(0,1fr);column-gap:12px;row-gap:8px;
+    padding:14px;border-radius:16px;align-items:center
+  }
+  .grid .app-cover,.grid.single-app .app-cover{
+    grid-column:1;grid-row:1;width:84px;height:84px;min-height:0;border-radius:18px
+  }
+  .grid .app-cover .app-visual,.grid.single-app .app-cover .app-visual{
+    width:78px;height:78px;border-radius:16px
+  }
+  .grid .app-body,.grid.single-app .app-body{display:contents}
+  .app-card-head{grid-column:2;grid-row:1;min-width:0;align-self:center}
+  .app-name{font-size:1.15rem;line-height:1.3}
+  .app-card-head .category{margin-top:3px}
+  .app-card .app-desc,.app-card .card-meta,.app-card .card-actions{grid-column:1/-1}
+  .app-card .app-desc{font-size:.88rem;line-height:1.5}
+  .app-card .card-meta{padding-top:7px}
+  .card-actions,.detail-actions{gap:7px;margin-top:0}
+  .card-actions .green-download,.detail-actions .green-download{font-size:.95rem;min-height:44px}
+  .secondary-actions a{min-height:40px;font-size:.82rem;padding:5px 7px}
+  .detail-back{margin-bottom:10px;font-size:.88rem}
+  .detail-cover{height:64px}
+  .detail-summary{margin-top:-30px;padding:0 14px 14px;gap:10px;align-items:flex-end}
+  .detail-summary .app-visual{width:88px;height:88px;border-radius:19px}
+  .detail-title{padding-top:0;padding-bottom:1px}
+  .detail-title h1{font-size:1.4rem}
+  .detail-title p{font-size:.82rem;margin-top:3px}
+  .detail-summary .detail-actions{padding-top:3px}
+  .detail-layout{margin-top:10px;gap:10px}
+  .detail-panel{padding:14px;border-radius:14px}
+  .detail-panel h2{font-size:1.1rem;margin-bottom:7px}
+  .detail-panel h3{margin-top:12px;font-size:.96rem}
+  .detail-panel p,.features,.facts{font-size:.88rem;line-height:1.65}
+  .features{margin-top:8px}
+  .release-row{padding:10px;gap:8px;border-radius:12px}
+  .release-row .app-visual{width:46px;height:46px;border-radius:10px}
+  .release-info{min-width:106px}
+  .release-info h3{font-size:.93rem;overflow-wrap:anywhere}
+  .release-info p{font-size:.78rem;margin-top:3px}
+  .release-list{gap:9px}
+  .sidebar .nav-item{min-height:47px;padding:5px 3px;gap:4px}
+}
+@media(max-width:340px){
+  .grid .app-card,.grid.single-app .app-card{grid-template-columns:74px minmax(0,1fr);gap:7px;padding:11px}
+  .grid .app-cover,.grid.single-app .app-cover{width:74px;height:74px}
+  .grid .app-cover .app-visual,.grid.single-app .app-cover .app-visual{width:69px;height:69px}
+  .brand{font-size:21px;gap:6px}
+}
