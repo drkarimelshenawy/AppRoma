@@ -1,8 +1,5 @@
 name: Deploy AppRoma to Cloudflare Pages
 on:
-  push:
-    branches: [main]
-    paths: ['site/**', 'tests/**', '.github/workflows/deploy.yml']
   workflow_dispatch:
 permissions:
   contents: read
