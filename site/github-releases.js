@@ -1,5 +1,5 @@
 "use strict";
-// Only public, stable CashTracker APK releases from its official repository.
+// Only the latest public, stable CashTracker APK release from its official repository.
 (function(root){
  const repo="drkarimelshenawy/CashTracker";
  const api="https://api.github.com/repos/"+repo+"/releases?per_page=30";
@@ -18,12 +18,17 @@
   if(!Array.isArray(list))throw Error("Invalid release response");
   const unique=new Map();
   for(const r of list){const record=parse(r);if(record&&!unique.has(record.version))unique.set(record.version,record);}
-  return [...unique.values()].sort((a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+  const descendingVersion=(a,b)=>{
+    const left=a.version.split(".").map(BigInt),right=b.version.split(".").map(BigInt);
+    for(let i=0;i<3;i++){if(left[i]!==right[i])return left[i]>right[i]?-1:1;}
+    return Date.parse(b.publishedAt)-Date.parse(a.publishedAt);
+  };
+  return [...unique.values()].sort(descendingVersion).slice(0,1);
  }
  async function refresh(fetcher=root.fetch){
   const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),7000);
   try {
-   const response=await fetcher(api,{headers:{Accept:"application/vnd.github+json"},signal:controller.signal,cache:"no-cache"});
+   const response=await fetcher(api,{headers:{Accept:"application/vnd.github+json"},signal:controller.signal,cache:"no-store"});
    if(!response.ok)throw Error("Release lookup failed");
    const records=normalize(await response.json());
    if(!records.length)throw Error("No verified APK release");
